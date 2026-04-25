@@ -38,4 +38,19 @@ export class LivrosMemoryRepository implements LivrosRepository {
       return livroRemovido;
     }
   }
+
+  async findByCategoriaName(nome: string): Promise<Livro[]> {
+    return this.listaLivros.filter(
+      livro => livro.categoria?.nome?.toLowerCase() === nome.toLowerCase()
+    );
+  }
+
+  async createComCategoria(nome: string, autor: string, categoriaNome: string): Promise<Livro> {
+    const livro = new Livro();
+    livro.nome = nome;
+    livro.autor = autor;
+    livro.id = this.autoIncrementoId++;
+    this.listaLivros.push(livro);
+    return livro;
+  }
 }
